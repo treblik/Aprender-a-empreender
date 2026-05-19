@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprender a Empreender | Plataforma de Ensino Acessível</title>
+    
+    <!-- --- ESTILOS CSS --- -->
+    <style>
+        /* Configurações Gerais e Cores Padrão (Foco em Legibilidade) */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #1a1a1a;
+            --primary-color: #0056b3; /* Azul acessível para links/botões */
+            --card-bg: #ffffff;
+            --header-bg: #111111;
+            --header-text: #ffffff;
+            --focus-ring: #ff9900;
+        }
+
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif; /* Fontes sem serifa facilitam a leitura */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 1.15rem; /* Fonte ampliada para PNE */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Foco visível para navegação por teclado (Essencial para PNE) */
+        *:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        /* Barra de Acessibilidade */
+        .accessibility-bar {
+            background-color: #222;
+            padding: 10px;
+            text-align: right;
+        }
+        .accessibility-bar button {
+            background: #fff;
+            color: #000;
+            border: 2px solid #000;
+            padding: 8px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            flex-wrap: wrap;
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul a {
+            color: var(--header-text);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        nav ul a:hover {
+            text-decoration: underline;
+        }
+
+        /* Secção Hero */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #e3faf4;
+            color: #111;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Grelha de Cursos */
+        .courses-section {
+            padding: 60px 5%;
+        }
+
+        .courses-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: var(--card-bg);
+            border: 2px solid #ccc;
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .course-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+        }
+
+        .course-card p {
+            margin-bottom: 20px;
+        }
+
+        .btn-course {
+            background-color: #222;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        .btn-course:hover, .btn-primary:hover {
+            filter: brightness(1.2);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            font-size: 1rem;
+        }
+
+        /* --- CLASSE DE ALTO CONTRASTE (Ativada via JS) --- */
+        body.high-contrast {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --primary-color: #ffff00; /* Amarelo para alto contraste */
+            --card-bg: #121212;
+            --header-bg: #000000;
+            --header-text: #ffff00;
+        }
+
+        body.high-contrast .hero {
+            background-color: #111;
+            color: #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        body.high-contrast .course-card {
+            border: 3px solid #ffff00;
+        }
+
+        body.high-contrast .btn-course {
+            background-color: #ffff00;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Acessibilidade -->
+    <div class="accessibility-bar" role="complementary" aria-label="Ferramentas de Acessibilidade">
+        <button id="toggle-contrast" aria-label="Ativar ou desativar alto contraste" aria-pressed="false">🌓 Alto Contraste</button>
+    </div>
+
+    <!-- Cabeçalho / Navegação -->
+    <header>
+        <div class="logo" role="heading" aria-level="1">Aprender a Empreender</div>
+        <nav aria-label="Menu Principal">
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="main-content">
+        
+        <!-- Secção Introdução -->
+        <section id="inicio" class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">Sai da inércia laboral. Cria o teu próprio futuro.</h1>
+            <p>Aprende a empreender do zero com aulas simples, passo a passo e totalmente acessíveis para todos.</p>
+            <a href="#cursos" class="btn-primary" aria-label="Ir para a lista de cursos disponíveis">Começar Agora</a>
+        </section>
+
+        <!-- Secção de Cursos -->
+        <section id="cursos" class="courses-section" aria-labelledby="courses-title">
+            <h2 id="courses-title">Os Teus Primeiros Passos</h2>
+            <div class="courses-grid">
+                
+                <!-- Card Curso 1 -->
+                <article class="course-card">
+                    <h3>1. Mudar a Mentalidade</h3>
+                    <p>Como vencer o medo de começar, identificar as tuas habilidades e dar o primeiro passo para sair da inércia.</p>
+                    <button class="btn-course" onclick="abrirCurso('Mentalidade')" aria-label="Iniciar curso Mudar a Mentalidade">Iniciar Módulo</button>
+                </article>
+
+                <!-- Card Curso 2 -->
+                <article class="course-card">
+                    <h3>2. Criar o Plano de Negócios</h3>
+                    <p>Aprende a estruturar a tua ideia no papel de forma simples e direta, sem complicações jurídicas.</p>
+                    <button class="btn-course" onclick="abrirCurso('Plano de Negócios')" aria-label="Iniciar curso Criar o Plano de Negócios">Iniciar Módulo</button>
+                </article>
+
+                <!-- Card Curso 3 -->
+                <article class="course-card">
+                    <h3>3. Conseguir Clientes</h3>
+                    <p>Descobre como divulgar o teu trabalho, usar a internet a teu favor e fazer as tuas primeiras vendas.</p>
+                    <button class="btn-course" onclick="abrirCurso('Vendas')" aria-label="Iniciar curso Conseguir Clientes">Iniciar Módulo</button>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Aprender a Empreender. Todos os direitos reservados. Design focado em acessibilidade para PNE.</p>
+    </footer>
+
+    <!-- --- CÓDIGO JAVASCRIPT --- -->
+    <script>
+        // Função para Ativar / Desativar Modo de Alto Contraste
+        document.getElementById('toggle-contrast').addEventListener('click', function() {
+            // Alterna a classe no body
+            document.body.classList.toggle('high-contrast');
+            
+            // Atualiza o estado do botão para leitores de ecrã
+            const estaAtivo = document.body.classList.contains('high-contrast');
+            this.setAttribute('aria-pressed', estaAtivo);
+        });
+
+        // Função para simular a abertura de um curso
+        function abrirCurso(nomeCurso) {
+            alert(`A carregar o módulo: ${nomeCurso}. Prepare-se para sair da inércia!`);
+        }
+    </script>
+</body>
+</html>
